@@ -323,3 +323,9 @@ Workspace rule shared by every repository under `D:\Codes` (full text: `D:\Codes
 - Do not mention any AI tools, assistants, or co-authors in commit messages or PR descriptions.
 - Do not add `Co-Authored-By` headers referencing any AI.
 - PR target: `dev` for development work, `main` for stable releases.
+
+## Git worktrees: merge and remove
+
+- Every git worktree created for a task must be finished off: merge its branch back into the branch it was started from, then remove the worktree (`git worktree remove <path>`) and delete its branch (`git branch -d <branch>`).
+- Do not leave worktrees behind when the work is done; check `git worktree list` before ending the task.
+- If a worktree cannot be merged yet, say so explicitly instead of leaving it behind silently.
