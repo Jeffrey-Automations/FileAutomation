@@ -10,6 +10,11 @@ and the `FA_*` JSON actions are two faces of the same operations, and everything
 re-exported from the top-level `automation_file` facade. A desktop GUI organised by workflow
 and a read-only web UI are built on one application layer.
 
+> **Status:** pre-1.0. The stable package is `automation_file` (0.0.x, classified Pre-Alpha); the
+> `dev` branch publishes `automation_file_dev`. The newer layers (storage, events, pipelines,
+> integrity, audit, notification routing, semantic MCP tools) are provisional until 1.0 — see
+> [Compatibility](#compatibility).
+
 ```python
 from automation_file import File, IntegrityMonitor, Pipeline, Storage
 
@@ -374,8 +379,11 @@ what you had.
 Requirements:
 - Python 3.11+
 - Base dependencies: `requests`, `tqdm`, `watchdog`, `cryptography`, `prometheus_client`, `defusedxml`,
-  `PyYAML`, `opentelemetry-api`, `opentelemetry-sdk`, `je_action_core` (the action executor
-  shared with APITestka, LoadDensity and MailThunder)
+  `PyYAML`, `opentelemetry-api`, `opentelemetry-sdk`, `tzdata` (Windows only) and
+  [`je_action_core`](https://github.com/Jeffrey-Automations/ActionCore) (the action executor shared with
+  [APITestka](https://github.com/Jeffrey-Automations/APITestka),
+  [LoadDensity](https://github.com/Jeffrey-Automations/LoadDensity) and
+  [MailThunder](https://github.com/Jeffrey-Automations/MailThunder))
 
 ## Usage
 
@@ -1425,6 +1433,28 @@ with its replacement, and is removed only in a major release. The full policy is
 removed, the cloud SDKs moved into extras (`pip install "automation_file[all]"`), and *Migrating to 1.0*
 (`docs/source/Eng/usage/migration.rst`) lists the few behaviours that changed.
 
+## Project layout
+
+```
+automation_file/        the package
+  core/                 action registry and executor, DAG executor, retry, quotas, config, secrets,
+                        SQLite audit log, metrics, tracing
+  local/                local file, directory, archive, data, text and shell operations
+  remote/               per-backend clients (S3, Azure Blob, Google Drive, Dropbox, SFTP, FTP, OneDrive,
+                        Box, WebDAV, SMB, fsspec) and the HTTP downloader
+  storage/              the universal storage layer (File, Storage, StorageBackend and its backends)
+  pipeline/ scheduler/ trigger/ events/ notify/ audit/ integrity/
+  server/               TCP, HTTP, metrics, web UI and MCP servers
+  client/               HTTPActionClient
+  app/                  the application layer both user interfaces call
+  ui/                   the PySide6 GUI
+  project/ utils/       scaffolding, fast find, duplicates, grep, backup rotation
+tests/                  unit tests, plus tests/integration for real services in containers
+docs/source/            Sphinx manual (English, 繁體中文, 简体中文) and API reference
+examples/mcp/           an MCP host example (config file and launcher script)
+stable.toml, dev.toml   package metadata for the stable and dev channels (copied to pyproject.toml in CI)
+```
+
 ## Documentation
 
 Full API documentation lives under `docs/` and can be built with Sphinx:
@@ -1434,8 +1464,11 @@ pip install -r docs/requirements.txt
 sphinx-build -b html docs/source docs/_build/html
 ```
 
-See [`CLAUDE.md`](CLAUDE.md) for architecture notes, conventions, and security
-considerations.
+See [`architecture.md`](architecture.md) for the layers and their contracts, and [`CLAUDE.md`](CLAUDE.md)
+for conventions and security considerations.
+
+- Source: https://github.com/Jeffrey-Automations/FileAutomation
+- PyPI: https://pypi.org/project/automation_file/
 
 ## Security
 
