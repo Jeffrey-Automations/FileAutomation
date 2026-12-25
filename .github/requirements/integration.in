@@ -4,8 +4,10 @@
 # --exclude-newer-package oauthlib=2026-11-01T00:00:00Z
 # --exclude-newer-package <each of pyside6, pyside6-essentials, pyside6-addons, pyside6-webengine,
 #   pyside6-pdf, shiboken6>=2026-12-02T00:00:00Z
-# (pyasn1 0.6.5 and oauthlib 4.0.1, the security fixes, and PySide6 6.12.1 are newer than the
-# cut-off and exempt from it.)
+# --exclude-newer-package <each of opentelemetry-api, opentelemetry-sdk,
+#   opentelemetry-semantic-conventions>=2026-10-30T00:00:00Z
+# (pyasn1 0.6.5, oauthlib 4.0.1 and opentelemetry-api 1.45.2, the security fixes, and PySide6 6.12.1
+# are newer than the cut-off and exempt from it.)
 # .github/requirements/integration.in -o .github/requirements/integration.txt
 setuptools>=84.1.0
 wheel
@@ -19,7 +21,7 @@ je_action_core>=0.0.4
 PyYAML>=6.0.3
 # Keep Windows timezone data even when Dependabot recompiles this shared lock on Linux.
 tzdata>=2026.5
-opentelemetry-api>=1.45.1
+opentelemetry-api>=1.45.2
 opentelemetry-sdk>=1.45.1
 boto3>=1.43.118
 azure-storage-blob>=12.19.0
